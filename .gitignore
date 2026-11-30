@@ -1,0 +1,13 @@
+# Ambiente virtual (cada máquina cria o seu a partir do requirements)
+.venv/
+
+# Cache do Python e do PyTest
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Checkpoints automáticos do Jupyter
+.ipynb_checkpoints/
+
+# Arquivos do macOS
+.DS_Store
