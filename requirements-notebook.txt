@@ -1,8 +1,7 @@
-# Dependências do ambiente de desenvolvimento do notebook (Etapa 0).
-# Versões fixadas para que o resultado seja reproduzível.
+# Dependências do ambiente local do notebook, com versões fixadas para reprodutibilidade.
 # IMPORTANTE: a versão do scikit-learn precisa ser a MESMA no back-end,
 # senão o pipeline exportado com joblib pode não carregar ou se comportar diferente.
-# Decisão (Etapa 0): o notebook instala scikit-learn==1.9.1 na 1ª célula do Colab.
+# No Colab, o notebook instala scikit-learn==1.9.1 na primeira célula.
 scikit-learn==1.9.1
 pandas==3.1.2
 numpy==2.5.5
