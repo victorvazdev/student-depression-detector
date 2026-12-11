@@ -62,7 +62,9 @@ def client():
 
 
 def test_recall(test_metrics):
-    assert test_metrics["recall"] >= MIN_RECALL, f"Recall mínimo ({MIN_RECALL}) não atingido. Recall atual: {test_metrics['recall']}"
+    assert test_metrics["recall"] >= MIN_RECALL, (
+        f"Recall mínimo ({MIN_RECALL}) não atingido. Recall atual: {test_metrics['recall']}"
+    )
 
 
 def test_precision(test_metrics):

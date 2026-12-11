@@ -51,10 +51,12 @@ function showPrediction(data) {
     const advice = positive
         ? "Recomendo procurar o serviço de apoio psicológico da instituição para uma avaliação profissional."
         : "Este resultado não descarta a possibilidade de depressão. Em caso de dúvida, procure um profissional.";
-    const probability = data.probability !== undefined
-        ? `<p>Pontuação de risco estimada pelo modelo: <strong>${(data.probability * 100).toFixed(1).replace(".", ",")}%</strong>.
-           Ela serve para comparar perfis e não deve ser lida como a chance real de depressão.</p>`
-        : "";
+    let probability = "";
+    if (data.probability !== undefined) {
+        const score = (data.probability * 100).toFixed(1).replace(".", ",");
+        probability = `<p>Pontuação de risco estimada pelo modelo: <strong>${score}%</strong>.
+           Ela serve para comparar perfis e não deve ser lida como a chance real de depressão.</p>`;
+    }
 
     showResult(`<h2>${title}</h2>${probability}<p>${advice}</p>`, positive ? "positive" : "negative");
 }
@@ -75,7 +77,8 @@ form.addEventListener("submit", async (event) => {
 
     const firstInvalid = markInvalidFields();
     if (firstInvalid) {
-        showError(escapeHtml(`Verifique o campo "${fieldLabel(firstInvalid.name)}": ${firstInvalid.validationMessage}`));
+        const message = `Verifique o campo "${fieldLabel(firstInvalid.name)}": ${firstInvalid.validationMessage}`;
+        showError(escapeHtml(message));
         firstInvalid.focus();
         return;
     }

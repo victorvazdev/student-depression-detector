@@ -10,7 +10,9 @@ from schemas import PredictionResponse, StudentInput
 info = Info(
     title="Student Depression Detector",
     version="1.0.0",
-    description="Triagem de sinais de depressão em estudantes universitários. Não substitui avaliação profissional.",
+    description=(
+        "Triagem de sinais de depressão em estudantes universitários. Não substitui avaliação profissional."
+    ),
 )
 app = OpenAPI(__name__, info=info)
 CORS(app)
