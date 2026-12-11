@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triagem de sinais de depressão em estudantes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Triagem de sinais de depressão em estudantes</h1>
+        <p>Preencha os dados do estudante para obter uma triagem feita por um modelo de machine learning.</p>
+    </header>
+
+    <main>
+        <aside class="warning" role="note">
+            <strong>Importante:</strong> este resultado é uma triagem automática e <strong>não é um diagnóstico</strong>.
+            Somente um profissional de saúde mental pode avaliar um quadro de depressão.
+            Se você precisa conversar com alguém agora, o <strong>CVV</strong> atende gratuitamente pelo telefone
+            <a href="tel:188">188</a> ou em <a href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a>.
+            Os dados informados não são armazenados.
+        </aside>
+
+        <form id="student-form" novalidate>
+            <fieldset>
+                <legend>Dados acadêmicos e pessoais</legend>
+
+                <label for="Age">Idade
+                    <input type="number" id="Age" name="Age" min="16" max="80" step="1" required>
+                </label>
+
+                <label for="Gender">Gênero
+                    <select id="Gender" name="Gender" required>
+                        <option value="">Selecione</option>
+                        <option value="Female">Feminino</option>
+                        <option value="Male">Masculino</option>
+                    </select>
+                </label>
+
+                <label for="Current_semester">Semestre atual
+                    <input type="number" id="Current_semester" name="Current_semester" min="0" max="20" step="1" required>
+                </label>
+
+                <label for="CGPA">Média acumulada (CGPA, de 0 a 4)
+                    <input type="number" id="CGPA" name="CGPA" min="0" max="4" step="0.01" required>
+                </label>
+
+                <label for="Cost_without_study">Custo de vida mensal, sem os gastos com estudo
+                    <input type="number" id="Cost_without_study" name="Cost_without_study" min="0" step="1" required>
+                </label>
+
+                <label for="Home_division">Divisão de origem (Bangladesh)
+                    <select id="Home_division" name="Home_division" required>
+                        <option value="">Selecione</option>
+                        <option value="Barisal">Barisal</option>
+                        <option value="Chittagong">Chittagong</option>
+                        <option value="Dhaka">Dhaka</option>
+                        <option value="Khulna">Khulna</option>
+                        <option value="Mymensingh">Mymensingh</option>
+                        <option value="Rajshahi">Rajshahi</option>
+                        <option value="Rangpur">Rangpur</option>
+                        <option value="Sylhet">Sylhet</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Contexto social e familiar</legend>
+
+                <label for="Family_background">Classe socioeconômica da família
+                    <select id="Family_background" name="Family_background" required>
+                        <option value="">Selecione</option>
+                        <option value="Lower Middle class">Classe média baixa</option>
+                        <option value="Middle class">Classe média</option>
+                        <option value="Rich class">Classe alta</option>
+                    </select>
+                </label>
+
+                <label for="Relationship_status">Situação de relacionamento
+                    <select id="Relationship_status" name="Relationship_status" required>
+                        <option value="">Selecione</option>
+                        <option value="Single">Solteiro(a)</option>
+                        <option value="In a Relationship">Em um relacionamento</option>
+                        <option value="Complicated">Complicado</option>
+                    </select>
+                </label>
+
+                <label for="Marital_status">Estado civil
+                    <select id="Marital_status" name="Marital_status" required>
+                        <option value="">Selecione</option>
+                        <option value="Unmarried">Não casado(a)</option>
+                        <option value="Married">Casado(a)</option>
+                        <option value="Separated">Separado(a)</option>
+                    </select>
+                </label>
+
+                <label for="Living_style">Com quem mora
+                    <select id="Living_style" name="Living_style" required>
+                        <option value="">Selecione</option>
+                        <option value="Family">Com a família</option>
+                        <option value="Bachelor">Sozinho(a) ou com colegas</option>
+                    </select>
+                </label>
+
+                <label for="friend_circle">Tem círculo de amigos?
+                    <select id="friend_circle" name="friend_circle" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <div class="actions">
+                <button type="submit" id="submit-button">Analisar</button>
+                <button type="reset" class="secondary">Limpar</button>
+            </div>
+        </form>
+
+        <section id="result" class="result" aria-live="polite" hidden></section>
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
