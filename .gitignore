@@ -11,3 +11,6 @@ __pycache__/
 
 # Arquivos do macOS
 .DS_Store
+
+# Artefatos gerados localmente pelo notebook (a cópia versionada fica em backend/ml_artifacts/)
+notebook/ml_artifacts/
