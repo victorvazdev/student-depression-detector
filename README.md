@@ -9,7 +9,7 @@ Desenvolvi um modelo de **classificação binária supervisionada** que faz a tr
 ## Links
 
 - **Notebook no Google Colab:** [abrir no Colab](https://colab.research.google.com/github/victorvazdev/student-depression-detector/blob/main/notebook/student_depression_detector.ipynb)
-- **Vídeo de apresentação:** _[link do vídeo]_
+- **Vídeo de apresentação:** [assistir no YouTube](https://youtu.be/zyoqIz8K1z4)
 
 ## Componentes
 
